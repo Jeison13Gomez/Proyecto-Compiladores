@@ -1,12 +1,12 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <model ref="r:8f746103-9548-506b-aaa0-6849167be37d(co.compiladores.toby.typesystem)">
   <persistence version="9" />
   <languages>
     <devkit ref="00000000-0000-4000-0000-1de82b3a4936(jetbrains.mps.devkit.aspect.typesystem)" />
   </languages>
   <imports>
-    <import index="toby" ref="r:94356c92-e859-5723-a110-dba7bcd4d7bd(co.compiladores.toby.structure)" />
-    <import index="rt" ref="6476d368-1cb4-409c-8bd1-343519a1d6e4/java:toby.runtime(co.compiladores.toby.runtime/)" />
+    <import index="gwiz" ref="r:94356c92-e859-5723-a110-dba7bcd4d7bd(co.compiladores.toby.structure)" />
+    <import index="727w" ref="6476d368-1cb4-409c-8bd1-343519a1d6e4/java:toby.runtime(co.compiladores.toby.runtime/)" />
   </imports>
   <registry>
     <language id="f3061a53-9226-4cc5-a443-f952ceaf5816" name="jetbrains.mps.baseLanguage">
@@ -21,7 +21,6 @@
         <reference id="1144433194310" name="classConcept" index="1Pybhc" />
       </concept>
       <concept id="1068580123159" name="jetbrains.mps.baseLanguage.structure.IfStatement" flags="nn" index="3clFbJ">
-        <child id="1082485599094" name="ifFalseStatement" index="9aQIa" />
         <child id="1068580123160" name="condition" index="3clFbw" />
         <child id="1068580123161" name="ifTrue" index="3clFbx" />
       </concept>
@@ -32,6 +31,7 @@
         <property id="1068580320021" name="value" index="3cmrfH" />
       </concept>
       <concept id="1081506762703" name="jetbrains.mps.baseLanguage.structure.GreaterThanExpression" flags="nn" index="3eOSWO" />
+      <concept id="1081506773034" name="jetbrains.mps.baseLanguage.structure.LessThanExpression" flags="nn" index="3eOVzh" />
       <concept id="1204053956946" name="jetbrains.mps.baseLanguage.structure.IMethodCall" flags="ngI" index="1ndlxa">
         <reference id="1068499141037" name="baseMethodDeclaration" index="37wK5l" />
         <child id="1068499141038" name="actualArgument" index="37wK5m" />
@@ -40,7 +40,6 @@
         <child id="1081773367579" name="rightExpression" index="3uHU7w" />
         <child id="1081773367580" name="leftExpression" index="3uHU7B" />
       </concept>
-      <concept id="1081506773034" name="jetbrains.mps.baseLanguage.structure.LessThanExpression" flags="nn" index="3eOVzh" />
     </language>
     <language id="7a5dda62-9140-4668-ab76-d5ed1746f2b2" name="jetbrains.mps.lang.typesystem">
       <concept id="1175517767210" name="jetbrains.mps.lang.typesystem.structure.ReportErrorStatement" flags="nn" index="2MkqsV">
@@ -51,8 +50,6 @@
       </concept>
       <concept id="1195214364922" name="jetbrains.mps.lang.typesystem.structure.NonTypesystemRule" flags="ig" index="18kY7G" />
       <concept id="3937244445246642777" name="jetbrains.mps.lang.typesystem.structure.AbstractReportStatement" flags="ng" index="1urrMJ">
-        <child id="4151386225412414934" name="issueType" index="3iHb8g" />
-        <child id="3937244445246643221" name="helginsIntention" index="1urrFz" />
         <child id="3937244445246642781" name="nodeToReport" index="1urrMF" />
       </concept>
       <concept id="1174642788531" name="jetbrains.mps.lang.typesystem.structure.ConceptReference" flags="ig" index="1YaCAy">
@@ -80,7 +77,7 @@
     <property role="TrG5h" value="CantidadNoNegativa" />
     <node concept="1YaCAy" id="sw9Cx" role="1YuTPh">
       <property role="TrG5h" value="elemento" />
-      <ref role="1YaFvo" to="toby:sw7aC" resolve="ObjetivoDeAccion" />
+      <ref role="1YaFvo" to="gwiz:sw7aC" resolve="ObjetivoDeAccion" />
     </node>
     <node concept="3clFbS" id="sw9Cy" role="18ibNy">
       <node concept="3clFbJ" id="sw9Cz" role="3cqZAp">
@@ -90,7 +87,7 @@
               <ref role="1YBMHb" node="sw9Cx" resolve="elemento" />
             </node>
             <node concept="3TrcHB" id="sw9CB" role="2OqNvi">
-              <ref role="3TsBF5" to="toby:sw7qq" resolve="cantidad" />
+              <ref role="3TsBF5" to="gwiz:sw7qq" resolve="cantidad" />
             </node>
           </node>
           <node concept="3cmrfG" id="sw9CC" role="3uHU7w">
@@ -114,7 +111,7 @@
     <property role="TrG5h" value="EstadoInicialEnRango" />
     <node concept="1YaCAy" id="sw9CI" role="1YuTPh">
       <property role="TrG5h" value="elemento" />
-      <ref role="1YaFvo" to="toby:sw7ax" resolve="EstadoInicial" />
+      <ref role="1YaFvo" to="gwiz:sw7ax" resolve="EstadoInicial" />
     </node>
     <node concept="3clFbS" id="sw9CJ" role="18ibNy">
       <node concept="3clFbJ" id="sw9CK" role="3cqZAp">
@@ -124,7 +121,7 @@
               <ref role="1YBMHb" node="sw9CI" resolve="elemento" />
             </node>
             <node concept="3TrcHB" id="sw9CO" role="2OqNvi">
-              <ref role="3TsBF5" to="toby:sw7qc" resolve="energia" />
+              <ref role="3TsBF5" to="gwiz:sw7qc" resolve="energia" />
             </node>
           </node>
           <node concept="3cmrfG" id="sw9CP" role="3uHU7w">
@@ -149,7 +146,7 @@
               <ref role="1YBMHb" node="sw9CI" resolve="elemento" />
             </node>
             <node concept="3TrcHB" id="sw9CY" role="2OqNvi">
-              <ref role="3TsBF5" to="toby:sw7qc" resolve="energia" />
+              <ref role="3TsBF5" to="gwiz:sw7qc" resolve="energia" />
             </node>
           </node>
           <node concept="3cmrfG" id="sw9CZ" role="3uHU7w">
@@ -174,7 +171,7 @@
               <ref role="1YBMHb" node="sw9CI" resolve="elemento" />
             </node>
             <node concept="3TrcHB" id="sw9D8" role="2OqNvi">
-              <ref role="3TsBF5" to="toby:sw7qd" resolve="pancitaLlena" />
+              <ref role="3TsBF5" to="gwiz:sw7qd" resolve="pancitaLlena" />
             </node>
           </node>
           <node concept="3cmrfG" id="sw9D9" role="3uHU7w">
@@ -199,7 +196,7 @@
               <ref role="1YBMHb" node="sw9CI" resolve="elemento" />
             </node>
             <node concept="3TrcHB" id="sw9Di" role="2OqNvi">
-              <ref role="3TsBF5" to="toby:sw7qd" resolve="pancitaLlena" />
+              <ref role="3TsBF5" to="gwiz:sw7qd" resolve="pancitaLlena" />
             </node>
           </node>
           <node concept="3cmrfG" id="sw9Dj" role="3uHU7w">
@@ -224,7 +221,7 @@
               <ref role="1YBMHb" node="sw9CI" resolve="elemento" />
             </node>
             <node concept="3TrcHB" id="sw9Ds" role="2OqNvi">
-              <ref role="3TsBF5" to="toby:sw7qe" resolve="porcionesDeComida" />
+              <ref role="3TsBF5" to="gwiz:sw7qe" resolve="porcionesDeComida" />
             </node>
           </node>
           <node concept="3cmrfG" id="sw9Dt" role="3uHU7w">
@@ -248,7 +245,7 @@
     <property role="TrG5h" value="RangoSalud" />
     <node concept="1YaCAy" id="sw9Dz" role="1YuTPh">
       <property role="TrG5h" value="elemento" />
-      <ref role="1YaFvo" to="toby:sw7aF" resolve="Salud" />
+      <ref role="1YaFvo" to="gwiz:sw7aF" resolve="Salud" />
     </node>
     <node concept="3clFbS" id="sw9D$" role="18ibNy">
       <node concept="3clFbJ" id="sw9D_" role="3cqZAp">
@@ -258,7 +255,7 @@
               <ref role="1YBMHb" node="sw9Dz" resolve="elemento" />
             </node>
             <node concept="3TrcHB" id="sw9DD" role="2OqNvi">
-              <ref role="3TsBF5" to="toby:sw7qv" resolve="valorInicial" />
+              <ref role="3TsBF5" to="gwiz:sw7qv" resolve="valorInicial" />
             </node>
           </node>
           <node concept="3cmrfG" id="sw9DE" role="3uHU7w">
@@ -283,7 +280,7 @@
               <ref role="1YBMHb" node="sw9Dz" resolve="elemento" />
             </node>
             <node concept="3TrcHB" id="sw9DN" role="2OqNvi">
-              <ref role="3TsBF5" to="toby:sw7qv" resolve="valorInicial" />
+              <ref role="3TsBF5" to="gwiz:sw7qv" resolve="valorInicial" />
             </node>
           </node>
           <node concept="3cmrfG" id="sw9DO" role="3uHU7w">
@@ -307,7 +304,7 @@
     <property role="TrG5h" value="RangoFelicidad" />
     <node concept="1YaCAy" id="sw9DU" role="1YuTPh">
       <property role="TrG5h" value="elemento" />
-      <ref role="1YaFvo" to="toby:sw7aG" resolve="Felicidad" />
+      <ref role="1YaFvo" to="gwiz:sw7aG" resolve="Felicidad" />
     </node>
     <node concept="3clFbS" id="sw9DV" role="18ibNy">
       <node concept="3clFbJ" id="sw9DW" role="3cqZAp">
@@ -317,7 +314,7 @@
               <ref role="1YBMHb" node="sw9DU" resolve="elemento" />
             </node>
             <node concept="3TrcHB" id="sw9E0" role="2OqNvi">
-              <ref role="3TsBF5" to="toby:sw7qv" resolve="valorInicial" />
+              <ref role="3TsBF5" to="gwiz:sw7qv" resolve="valorInicial" />
             </node>
           </node>
           <node concept="3cmrfG" id="sw9E1" role="3uHU7w">
@@ -342,7 +339,7 @@
               <ref role="1YBMHb" node="sw9DU" resolve="elemento" />
             </node>
             <node concept="3TrcHB" id="sw9Ea" role="2OqNvi">
-              <ref role="3TsBF5" to="toby:sw7qv" resolve="valorInicial" />
+              <ref role="3TsBF5" to="gwiz:sw7qv" resolve="valorInicial" />
             </node>
           </node>
           <node concept="3cmrfG" id="sw9Eb" role="3uHU7w">
@@ -366,13 +363,13 @@
     <property role="TrG5h" value="PorcionesSinReposicion" />
     <node concept="1YaCAy" id="sw9Eh" role="1YuTPh">
       <property role="TrG5h" value="elemento" />
-      <ref role="1YaFvo" to="toby:sw7a$" resolve="Efecto" />
+      <ref role="1YaFvo" to="gwiz:sw7a$" resolve="Efecto" />
     </node>
     <node concept="3clFbS" id="sw9Ei" role="18ibNy">
       <node concept="3clFbJ" id="sw9Ej" role="3cqZAp">
         <node concept="2YIFZM" id="sw9Ek" role="3clFbw">
-          <ref role="1Pybhc" to="rt:~Razonador" resolve="Razonador" />
-          <ref role="37wK5l" to="rt:~Razonador.reponePorciones(org.jetbrains.mps.openapi.model.SNode)" resolve="reponePorciones" />
+          <ref role="1Pybhc" to="727w:~Razonador" resolve="Razonador" />
+          <ref role="37wK5l" to="727w:~Razonador.reponePorciones(org.jetbrains.mps.openapi.model.SNode)" resolve="reponePorciones" />
           <node concept="1YBJjd" id="sw9El" role="37wK5m">
             <ref role="1YBMHb" node="sw9Eh" resolve="elemento" />
           </node>
@@ -391,3 +388,4 @@
     </node>
   </node>
 </model>
+

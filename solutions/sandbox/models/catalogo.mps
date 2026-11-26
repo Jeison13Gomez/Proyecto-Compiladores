@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <model ref="r:58f919b0-8710-4cc4-b26c-2dc6594e8c5b(co.compiladores.toby.catalogo)">
   <persistence version="9" />
   <languages>
@@ -10,7 +10,6 @@
       <concept id="478180000" name="co.compiladores.toby.structure.ModeloMascota" flags="ng" index="sw7aw">
         <child id="478181000" name="estado" index="sw7q8" />
         <child id="478181001" name="acciones" index="sw7q9" />
-        <child id="478181002" name="rutina" index="sw7qa" />
         <child id="478181003" name="objetivo" index="sw7qb" />
       </concept>
       <concept id="478180001" name="co.compiladores.toby.structure.EstadoInicial" flags="ng" index="sw7ax">
@@ -33,16 +32,6 @@
         <property id="478181014" name="atributo" index="sw7qm" />
         <property id="478181015" name="cambio" index="sw7qn" />
       </concept>
-      <concept id="478180005" name="co.compiladores.toby.structure.Rutina" flags="ng" index="sw7a_">
-        <child id="478181016" name="pasos" index="sw7qo" />
-      </concept>
-      <concept id="478180006" name="co.compiladores.toby.structure.Paso" flags="ng" index="sw7aA">
-        <reference id="478181017" name="accion" index="sw7qp" />
-      </concept>
-      <concept id="478180008" name="co.compiladores.toby.structure.ObjetivoDeAccion" flags="ng" index="sw7aC">
-        <property id="478181018" name="cantidad" index="sw7qq" />
-        <reference id="478181019" name="accion" index="sw7qr" />
-      </concept>
       <concept id="478180009" name="co.compiladores.toby.structure.ObjetivoDeRecurso" flags="ng" index="sw7aD">
         <property id="478181020" name="atributo" index="sw7qs" />
         <property id="478181021" name="operador" index="sw7qt" />
@@ -53,12 +42,6 @@
       </concept>
       <concept id="478180011" name="co.compiladores.toby.structure.Salud" flags="ng" index="sw7aF" />
       <concept id="478180012" name="co.compiladores.toby.structure.Felicidad" flags="ng" index="sw7aG" />
-      <concept id="478180013" name="co.compiladores.toby.structure.ObjetivoCompuesto" flags="ng" index="sw7aH">
-        <child id="478181024" name="objetivos" index="sw7qw" />
-      </concept>
-      <concept id="478180014" name="co.compiladores.toby.structure.PlanDeCuidado" flags="ng" index="sw7aI">
-        <child id="478181025" name="objetivo" index="sw7qx" />
-      </concept>
     </language>
     <language id="ceab5195-25ea-4f22-9b92-103b95ca8c0c" name="jetbrains.mps.lang.core">
       <concept id="1169194658468" name="jetbrains.mps.lang.core.structure.INamedConcept" flags="ngI" index="TrEIO">
@@ -141,3 +124,4 @@
     </node>
   </node>
 </model>
+

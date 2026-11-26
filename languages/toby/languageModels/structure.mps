@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <model ref="r:94356c92-e859-5723-a110-dba7bcd4d7bd(co.compiladores.toby.structure)">
   <persistence version="9" />
   <languages>
@@ -328,19 +328,20 @@
     <property role="EcuMT" value="478180014" />
     <property role="19KtqR" value="true" />
     <property role="34LRSv" value="Plan de cuidado" />
-    <ref role="1TJDcQ" resolve="BaseConcept" to="tpck:gw2VY9q" />
+    <ref role="1TJDcQ" to="tpck:gw2VY9q" resolve="BaseConcept" />
     <node concept="PrWs8" id="swb4w" role="PzmwI">
-      <ref role="PrY4T" resolve="INamedConcept" to="tpck:h0TrEE$" />
+      <ref role="PrY4T" to="tpck:h0TrEE$" resolve="INamedConcept" />
     </node>
     <node concept="PrWs8" id="swb4x" role="PzmwI">
-      <ref role="PrY4T" resolve="ScopeProvider" to="tpck:3fifI_xCcJN" />
+      <ref role="PrY4T" to="tpck:3fifI_xCcJN" resolve="ScopeProvider" />
     </node>
     <node concept="1TJgyj" id="sw7qx" role="1TKVEi">
       <property role="20kJfa" value="objetivo" />
       <property role="IQ2ns" value="478181025" />
       <property role="20lmBu" value="fLJjDmT/aggregation" />
       <property role="20lbJX" value="fLJekj4/1" />
-      <ref role="20lvS9" resolve="Objetivo" node="sw7aB" />
+      <ref role="20lvS9" node="sw7aB" resolve="Objetivo" />
     </node>
   </node>
 </model>
+

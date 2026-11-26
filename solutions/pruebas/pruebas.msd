@@ -32,6 +32,7 @@
     <module reference="8865b7a8-5271-43d3-884c-6fd1d9cfdd34(MPS.OpenAPI)" version="0" />
     <module reference="a760dc7f-32b8-4d06-a32d-7317c584efaa(co.compiladores.toby.pruebas)" version="0" />
     <module reference="6476d368-1cb4-409c-8bd1-343519a1d6e4(co.compiladores.toby.runtime)" version="0" />
+    <module reference="e57b627e-b84f-44bc-888e-db5edc01424d(co.compiladores.toby.sandbox)" version="0" />
   </dependencyVersions>
 </solution>
 

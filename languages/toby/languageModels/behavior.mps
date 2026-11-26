@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <model ref="r:8a325ce7-4e5e-5c80-bdb5-04b1af4d18c2(co.compiladores.toby.behavior)">
   <persistence version="9" />
   <languages>
@@ -10,9 +10,9 @@
   </languages>
   <imports>
     <import index="o8zo" ref="r:314576fc-3aee-4386-a0a5-a38348ac317d(jetbrains.mps.scope)" />
+    <import index="727w" ref="6476d368-1cb4-409c-8bd1-343519a1d6e4/java:toby.runtime(co.compiladores.toby.runtime/)" />
     <import index="gwiz" ref="r:94356c92-e859-5723-a110-dba7bcd4d7bd(co.compiladores.toby.structure)" implicit="true" />
     <import index="tpcu" ref="r:00000000-0000-4000-0000-011c89590282(jetbrains.mps.lang.core.behavior)" implicit="true" />
-    <import index="trt" ref="6476d368-1cb4-409c-8bd1-343519a1d6e4/java:toby.runtime(co.compiladores.toby.runtime/)" />
   </imports>
   <registry>
     <language id="af65afd8-f0dd-4942-87d9-63a55f2a9db1" name="jetbrains.mps.lang.behavior">
@@ -167,8 +167,8 @@
           <node concept="3clFbS" id="swb4T" role="3clFbx">
             <node concept="3cpWs6" id="swb4U" role="3cqZAp">
               <node concept="2YIFZM" id="swb4V" role="3cqZAk">
-                <ref role="1Pybhc" to="trt:~Razonador" resolve="Razonador" />
-                <ref role="37wK5l" to="trt:~Razonador.alcancePlan(org.jetbrains.mps.openapi.model.SNode)" resolve="alcancePlan" />
+                <ref role="1Pybhc" to="727w:~Razonador" resolve="Razonador" />
+                <ref role="37wK5l" to="727w:~Razonador.alcancePlan(org.jetbrains.mps.openapi.model.SNode)" resolve="alcancePlan" />
                 <node concept="13iPFW" id="swb4W" role="37wK5m" />
               </node>
             </node>
@@ -202,3 +202,4 @@
     </node>
   </node>
 </model>
+

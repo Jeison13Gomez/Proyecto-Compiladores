@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <model ref="r:be7d0d8a-5ea0-40a1-98c6-01c40203c01a(co.compiladores.toby.sandbox.practica)">
   <persistence version="9" />
   <languages>
@@ -55,9 +55,6 @@
       <concept id="478180012" name="co.compiladores.toby.structure.Felicidad" flags="ng" index="sw7aG" />
       <concept id="478180013" name="co.compiladores.toby.structure.ObjetivoCompuesto" flags="ng" index="sw7aH">
         <child id="478181024" name="objetivos" index="sw7qw" />
-      </concept>
-      <concept id="478180014" name="co.compiladores.toby.structure.PlanDeCuidado" flags="ng" index="sw7aI">
-        <child id="478181025" name="objetivo" index="sw7qx" />
       </concept>
     </language>
     <language id="ceab5195-25ea-4f22-9b92-103b95ca8c0c" name="jetbrains.mps.lang.core">
@@ -172,3 +169,4 @@
     </node>
   </node>
 </model>
+

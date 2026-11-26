@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <model ref="r:84fa7f62-0ddf-5a6f-8c74-aba4b2da7c79(co.compiladores.toby.pruebas.casos@tests)">
   <persistence version="9" />
   <languages>
@@ -10,7 +10,7 @@
   <imports>
     <import index="727w" ref="6476d368-1cb4-409c-8bd1-343519a1d6e4/java:toby.runtime(co.compiladores.toby.runtime/)" />
     <import index="wyt6" ref="6354ebe7-c22a-4a0f-ac54-50b52ab9b065/java:java.lang(JDK/)" />
-    <import index="cfg" ref="r:58f919b0-8710-4cc4-b26c-2dc6594e8c5b(co.compiladores.toby.catalogo)" />
+    <import index="ddk9" ref="r:58f919b0-8710-4cc4-b26c-2dc6594e8c5b(co.compiladores.toby.catalogo)" />
   </imports>
   <registry>
     <language id="8585453e-6bfb-4d80-98de-b16074f1d86c" name="jetbrains.mps.lang.test">
@@ -689,8 +689,8 @@
       <node concept="sw7aI" id="swb82" role="1qenE9">
         <property role="TrG5h" value="Valido_00_PlanDesdeMeta" />
         <node concept="sw7aC" id="swb83" role="sw7qx">
-          <ref role="sw7qr" resolve="Jugar" to="cfg:swb5z" />
           <property role="sw7qq" value="0" />
+          <ref role="sw7qr" to="ddk9:swb5z" resolve="Jugar" />
         </node>
         <node concept="3xLA65" id="swb7S" role="lGtFl">
           <property role="TrG5h" value="modelo" />
@@ -722,3 +722,4 @@
     </node>
   </node>
 </model>
+
