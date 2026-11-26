@@ -37,10 +37,18 @@ final class VerificarToby {
         Map<String, SNode> ejemplos = new HashMap<>();
         proyecto.getProjectModules().stream()
                 .filter(modulo -> modulo.getModuleName().equals("co.compiladores.toby.sandbox"))
-                .forEach(modulo -> modulo.getModels().forEach(modelo ->
-                        modelo.getRootNodes().forEach(raiz -> ejemplos.put(raiz.getName(), raiz))));
-        exigir(ejemplos.size() == 6, "Se esperaban seis modelos en la Sandbox");
+                .forEach(modulo -> modulo.getModels().forEach(modelo -> {
+                    String nombre = modelo.getName().getValue();
+                    if (nombre.equals("co.compiladores.toby.sandbox.casos")
+                            || nombre.equals("co.compiladores.toby.sandbox.invalidos")) {
+                        modelo.getRootNodes().forEach(raiz -> ejemplos.put(raiz.getName(), raiz));
+                    }
+                }));
+        exigir(ejemplos.size() == 7, "Se esperaban siete casos en la Sandbox");
 
+        comprobarReporte(ejemplos.get("Valido_00_PlanDesdeMeta"), mps, reportes,
+                "Plan mínimo (3 pasos): Dormir → Consentir → Consentir",
+                "Energía 90", "Felicidad 80");
         comprobarReporte(ejemplos.get("Valido_01_RutinaCumple"), mps, reportes, "CUMPLE LA META");
         comprobarReporte(ejemplos.get("Valido_02_AlternativaMinima"), mps, reportes,
                 "5. Jugar | BLOQUEO", "Alternativa mínima (6 pasos)");
@@ -67,7 +75,7 @@ final class VerificarToby {
                         "Tipos incorrectos en " + caso);
             }
         }
-        System.out.println("MPS: 3 reportes, alcance de referencias y 2 errores de tipos comprobados.");
+        System.out.println("MPS: 4 reportes, alcance de referencias y 2 errores de tipos comprobados.");
     }
 
     private static SNode hijo(SNode padre, String rol) {

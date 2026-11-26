@@ -14,7 +14,7 @@
     <mkdir dir="${basedir}/build/runtime" />
     <javac srcdir="${basedir}/runtime/src" destdir="${basedir}/build/runtime"
            encoding="UTF-8" release="21" includeantruntime="false"
-           classpath="${mps.home}/lib/mps-openapi.jar" />
+           classpath="${mps.home}/lib/mps-openapi.jar;${mps.home}/lib/mps-core.jar" />
     <jar destfile="${basedir}/solutions/runtime/lib/toby-runtime.jar"
          basedir="${basedir}/build/runtime" />
   </target>

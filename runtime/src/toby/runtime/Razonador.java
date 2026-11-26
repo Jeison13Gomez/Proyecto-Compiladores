@@ -1,8 +1,12 @@
 package toby.runtime;
 
+import jetbrains.mps.scope.ListScope;
+import jetbrains.mps.scope.Scope;
 import org.jetbrains.mps.openapi.language.SProperty;
 import org.jetbrains.mps.openapi.language.SReferenceLink;
+import org.jetbrains.mps.openapi.model.SModel;
 import org.jetbrains.mps.openapi.model.SNode;
+import org.jetbrains.mps.openapi.persistence.PersistenceFacade;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -16,6 +20,9 @@ import java.util.Set;
 
 /** Simulación y búsqueda sobre los nodos editados en la Sandbox de MPS. */
 public final class Razonador {
+    private static final String REFERENCIA_CATALOGO =
+            "r:58f919b0-8710-4cc4-b26c-2dc6594e8c5b(co.compiladores.toby.catalogo)";
+
     private Razonador() {}
 
     private enum Atributo {
@@ -94,7 +101,11 @@ public final class Razonador {
 
     public static String reporte(SNode modelo) {
         try {
-            return evaluar(leer(modelo));
+            boolean soloMeta = modelo.getConcept().getName().equals("PlanDeCuidado");
+            SNode configuracion = soloMeta ? catalogo(modelo) : modelo;
+            List<SNode> rutinas = soloMeta ? List.of() : hijos(modelo, "rutina", 0);
+            Problema problema = leer(modelo, configuracion, rutinas);
+            return rutinas.isEmpty() ? planificar(problema) : evaluar(problema);
         } catch (IllegalArgumentException fallo) {
             return "Modelo inválido: " + fallo.getMessage() + "\n";
         }
@@ -102,6 +113,32 @@ public final class Razonador {
 
     public static boolean reponePorciones(SNode efecto) {
         return atributo(efecto) == Atributo.PORCIONES && entero(efecto, "cambio") > 0;
+    }
+
+    public static Scope alcancePlan(SNode plan) {
+        return ListScope.forNamedElements(hijos(catalogo(plan), "acciones", 0));
+    }
+
+    private static SNode catalogo(SNode contexto) {
+        SModel modelo = contexto.getModel();
+        if (modelo != null && modelo.getRepository() != null) {
+            SModel catalogo = PersistenceFacade.getInstance().createModelReference(REFERENCIA_CATALOGO)
+                    .resolve(modelo.getRepository());
+            if (catalogo != null) {
+                for (SNode raiz : catalogo.getRootNodes()) {
+                    if (raiz.getConcept().getName().equals("ModeloMascota")) {
+                        return raiz;
+                    }
+                }
+            }
+        }
+        throw new IllegalArgumentException("MPS no pudo cargar el catálogo de acciones de Toby");
+    }
+
+    private static String planificar(Problema problema) {
+        StringBuilder reporte = new StringBuilder("TOBY | ").append(problema.nombre).append("\n\n")
+                .append("Estado inicial: ").append(problema.inicio).append("\n");
+        return reportarBusqueda(problema, reporte, "Plan mínimo");
     }
 
     private static String evaluar(Problema problema) {
@@ -144,18 +181,25 @@ public final class Razonador {
             reporte.append("\nResultado: META INCUMPLIDA\n");
             faltas.forEach(falta -> reporte.append("- ").append(falta).append("\n"));
         }
+        return reportarBusqueda(problema, reporte, "Alternativa mínima");
+    }
+
+    private static String reportarBusqueda(Problema problema, StringBuilder reporte, String titulo) {
         Camino encontrado = buscar(problema);
         if (encontrado == null) {
             return reporte.append("\nNo existe una rutina que cumpla la meta.\n").toString();
         }
+        if (encontrado.anterior == null) {
+            return reporte.append("\nLa meta ya se cumple en el estado inicial (0 pasos).\n").toString();
+        }
         List<String> alternativa = new ArrayList<>();
-        for (Camino paso = encontrado; paso != null; paso = paso.anterior) {
+        for (Camino paso = encontrado; paso.anterior != null; paso = paso.anterior) {
             alternativa.add(problema.acciones.get(paso.accion).nombre);
         }
         Collections.reverse(alternativa);
-        return reporte.append("\nAlternativa mínima (").append(alternativa.size()).append(" pasos): ")
+        return reporte.append("\n").append(titulo).append(" (").append(alternativa.size()).append(" pasos): ")
                 .append(String.join(" → ", alternativa)).append("\n")
-                .append("Estado de la alternativa: ").append(encontrado.clave.estado).append("\n").toString();
+                .append("Estado final del plan: ").append(encontrado.clave.estado).append("\n").toString();
     }
 
     private static Camino buscar(Problema problema) {
@@ -172,7 +216,8 @@ public final class Razonador {
         ArrayDeque<Camino> pendientes = new ArrayDeque<>();
         Set<Clave> visitados = new HashSet<>();
         Clave inicio = new Clave(problema.inicio, Collections.nCopies(limites.length, 0));
-        agregarSucesores(problema, inicio, null, limites, pendientes, visitados);
+        visitados.add(inicio);
+        pendientes.addLast(new Camino(inicio, null, -1));
         while (!pendientes.isEmpty()) {
             Camino actual = pendientes.removeFirst();
             boolean conteosCorrectos = problema.conteos.stream()
@@ -181,13 +226,14 @@ public final class Razonador {
             if (conteosCorrectos && recursosCorrectos) {
                 return actual;
             }
-            agregarSucesores(problema, actual.clave, actual, limites, pendientes, visitados);
+            agregarSucesores(problema, actual, limites, pendientes, visitados);
         }
         return null;
     }
 
-    private static void agregarSucesores(Problema problema, Clave actual, Camino anterior, int[] limites,
+    private static void agregarSucesores(Problema problema, Camino anterior, int[] limites,
                                          ArrayDeque<Camino> pendientes, Set<Clave> visitados) {
+        Clave actual = anterior.clave;
         for (int i = 0; i < limites.length; i++) {
             if (limites[i] >= 0 && actual.conteos.get(i) == limites[i]) {
                 continue;
@@ -209,15 +255,15 @@ public final class Razonador {
         }
     }
 
-    private static Problema leer(SNode modelo) {
-        SNode inicial = hijo(modelo, "estado");
+    private static Problema leer(SNode modelo, SNode configuracion, List<SNode> rutinas) {
+        SNode inicial = hijo(configuracion, "estado");
         Estado estado = new Estado(indicador(inicial, "energia"), indicador(inicial, "pancitaLlena"),
                 noNegativo(entero(inicial, "porcionesDeComida"), "Las porciones iniciales"),
                 indicador(hijo(inicial, "salud"), "valorInicial"),
                 indicador(hijo(inicial, "felicidad"), "valorInicial"));
         List<Accion> acciones = new ArrayList<>();
         Map<SNode, Integer> referencias = new HashMap<>();
-        for (SNode nodo : hijos(modelo, "acciones", 1)) {
+        for (SNode nodo : hijos(configuracion, "acciones", 1)) {
             List<Condicion> requisitos = hijos(nodo, "requisitos", 0).stream()
                     .map(Razonador::condicion).toList();
             long[] cambios = new long[Atributo.values().length];
@@ -230,7 +276,10 @@ public final class Razonador {
             referencias.put(nodo, acciones.size());
             acciones.add(new Accion(nombre(nodo), requisitos, cambios));
         }
-        List<Integer> rutina = hijos(hijo(modelo, "rutina"), "pasos", 1).stream()
+        if (rutinas.size() > 1) {
+            throw new IllegalArgumentException("se esperaba como máximo una rutina");
+        }
+        List<Integer> rutina = rutinas.isEmpty() ? List.of() : hijos(rutinas.getFirst(), "pasos", 1).stream()
                 .map(paso -> accionReferenciada(paso, referencias)).toList();
         List<Conteo> conteos = new ArrayList<>();
         List<Condicion> metas = new ArrayList<>();
@@ -266,7 +315,7 @@ public final class Razonador {
                 }
             }
         }
-        throw new IllegalArgumentException("la referencia debe apuntar a una acción del mismo modelo");
+        throw new IllegalArgumentException("la referencia debe apuntar a una acción disponible en el catálogo correspondiente");
     }
 
     private static Atributo atributo(SNode nodo) {

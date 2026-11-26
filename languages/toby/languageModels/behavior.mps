@@ -10,8 +10,9 @@
   </languages>
   <imports>
     <import index="o8zo" ref="r:314576fc-3aee-4386-a0a5-a38348ac317d(jetbrains.mps.scope)" />
-    <import index="64en" ref="r:94356c92-e859-5723-a110-dba7bcd4d7bd(co.compiladores.toby.structure)" implicit="true" />
+    <import index="gwiz" ref="r:94356c92-e859-5723-a110-dba7bcd4d7bd(co.compiladores.toby.structure)" implicit="true" />
     <import index="tpcu" ref="r:00000000-0000-4000-0000-011c89590282(jetbrains.mps.lang.core.behavior)" implicit="true" />
+    <import index="trt" ref="6476d368-1cb4-409c-8bd1-343519a1d6e4/java:toby.runtime(co.compiladores.toby.runtime/)" />
   </imports>
   <registry>
     <language id="af65afd8-f0dd-4942-87d9-63a55f2a9db1" name="jetbrains.mps.lang.behavior">
@@ -68,20 +69,12 @@
       <concept id="1107535904670" name="jetbrains.mps.baseLanguage.structure.ClassifierType" flags="in" index="3uibUv">
         <reference id="1107535924139" name="classifier" index="3uigEE" />
       </concept>
-      <concept id="1081773326031" name="jetbrains.mps.baseLanguage.structure.BinaryOperation" flags="nn" index="3uHJSO">
-        <child id="1081773367579" name="rightExpression" index="3uHU7w" />
-        <child id="1081773367580" name="leftExpression" index="3uHU7B" />
-      </concept>
       <concept id="1178549954367" name="jetbrains.mps.baseLanguage.structure.IVisible" flags="ngI" index="1B3ioH">
         <child id="1178549979242" name="visibility" index="1B3o_S" />
       </concept>
       <concept id="1146644602865" name="jetbrains.mps.baseLanguage.structure.PublicVisibility" flags="nn" index="3Tm1VV" />
-      <concept id="1080120340718" name="jetbrains.mps.baseLanguage.structure.AndExpression" flags="nn" index="1Wc70l" />
     </language>
     <language id="d8f591ec-4d86-4af2-9f92-a9e93c803ffa" name="jetbrains.mps.lang.scopes">
-      <concept id="8077936094962944991" name="jetbrains.mps.lang.scopes.structure.ComeFromExpression" flags="nn" index="iy1fb">
-        <reference id="8077936094962945822" name="link" index="iy1sa" />
-      </concept>
       <concept id="8077936094962911282" name="jetbrains.mps.lang.scopes.structure.ParentScope" flags="nn" index="iy90A" />
     </language>
     <language id="7866978e-a0f0-4cc7-81bc-4d213d9375e1" name="jetbrains.mps.lang.smodel">
@@ -105,7 +98,7 @@
     </language>
   </registry>
   <node concept="13h7C7" id="3ASi0WxiFmr">
-    <ref role="13h7C2" to="64en:sw7aw" resolve="ModeloMascota" />
+    <ref role="13h7C2" to="gwiz:sw7aw" resolve="ModeloMascota" />
     <node concept="13hLZK" id="3ASi0WxiFms" role="13h7CW">
       <node concept="3clFbS" id="3ASi0WxiFmt" role="2VODD2" />
     </node>
@@ -124,8 +117,8 @@
                 <ref role="37wK5l" to="o8zo:6t3ylNOzI9Y" resolve="forNamedElements" />
                 <node concept="13iPFW" id="3ASi0WxiFnI" role="37wK5m" />
                 <node concept="359W_D" id="6t3ylNOzPXh" role="37wK5m">
-                  <ref role="359W_E" to="64en:sw7aw" resolve="ModeloMascota" />
-                  <ref role="359W_F" to="64en:sw7q9" resolve="acciones" />
+                  <ref role="359W_E" to="gwiz:sw7aw" resolve="ModeloMascota" />
+                  <ref role="359W_F" to="gwiz:sw7q9" resolve="acciones" />
                 </node>
               </node>
             </node>
@@ -136,7 +129,7 @@
             </node>
             <node concept="2Zo12i" id="3ASi0WxiFny" role="2OqNvi">
               <node concept="chp4Y" id="3ASi0WxiFn$" role="2Zo12j">
-                <ref role="cht4Q" to="64en:sw7ay" resolve="Accion" />
+                <ref role="cht4Q" to="gwiz:sw7ay" resolve="Accion" />
               </node>
             </node>
           </node>
@@ -154,6 +147,56 @@
         <node concept="3Tqbb2" id="3ASi0WxiFmO" role="1tU5fm" />
       </node>
       <node concept="3uibUv" id="3ASi0WxiFmW" role="3clF45">
+        <ref role="3uigEE" to="o8zo:3fifI_xCtN$" resolve="Scope" />
+      </node>
+    </node>
+  </node>
+  <node concept="13h7C7" id="swb4M">
+    <ref role="13h7C2" to="gwiz:sw7aI" resolve="PlanDeCuidado" />
+    <node concept="13hLZK" id="swb4N" role="13h7CW">
+      <node concept="3clFbS" id="swb4O" role="2VODD2" />
+    </node>
+    <node concept="13i0hz" id="swb4P" role="13h7CS">
+      <property role="13i0iv" value="false" />
+      <property role="13i0it" value="false" />
+      <property role="TrG5h" value="getScope" />
+      <ref role="13i0hy" to="tpcu:52_Geb4QDV$" resolve="getScope" />
+      <node concept="3Tm1VV" id="swb4Q" role="1B3o_S" />
+      <node concept="3clFbS" id="swb4R" role="3clF47">
+        <node concept="3clFbJ" id="swb4S" role="3cqZAp">
+          <node concept="3clFbS" id="swb4T" role="3clFbx">
+            <node concept="3cpWs6" id="swb4U" role="3cqZAp">
+              <node concept="2YIFZM" id="swb4V" role="3cqZAk">
+                <ref role="1Pybhc" to="trt:~Razonador" resolve="Razonador" />
+                <ref role="37wK5l" to="trt:~Razonador.alcancePlan(org.jetbrains.mps.openapi.model.SNode)" resolve="alcancePlan" />
+                <node concept="13iPFW" id="swb4W" role="37wK5m" />
+              </node>
+            </node>
+          </node>
+          <node concept="2OqwBi" id="swb4Y" role="3clFbw">
+            <node concept="37vLTw" id="swb4Z" role="2Oq$k0">
+              <ref role="3cqZAo" node="swb54" resolve="kind" />
+            </node>
+            <node concept="2Zo12i" id="swb50" role="2OqNvi">
+              <node concept="chp4Y" id="swb51" role="2Zo12j">
+                <ref role="cht4Q" to="gwiz:sw7ay" resolve="Accion" />
+              </node>
+            </node>
+          </node>
+        </node>
+        <node concept="3cpWs6" id="swb52" role="3cqZAp">
+          <node concept="iy90A" id="swb53" role="3cqZAk" />
+        </node>
+      </node>
+      <node concept="37vLTG" id="swb54" role="3clF46">
+        <property role="TrG5h" value="kind" />
+        <node concept="3bZ5Sz" id="swb55" role="1tU5fm" />
+      </node>
+      <node concept="37vLTG" id="swb56" role="3clF46">
+        <property role="TrG5h" value="child" />
+        <node concept="3Tqbb2" id="swb57" role="1tU5fm" />
+      </node>
+      <node concept="3uibUv" id="swb58" role="3clF45">
         <ref role="3uigEE" to="o8zo:3fifI_xCtN$" resolve="Scope" />
       </node>
     </node>
