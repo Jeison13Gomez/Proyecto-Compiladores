@@ -1,12 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project name="Toby" default="lenguaje" basedir=".">
+  <property name="mps.log.dir" location="${basedir}/build/log" />
   <target name="definir-tareas">
     <fail unless="mps.home" message="Indica la carpeta de MPS con -Dmps.home=..." />
+    <mkdir dir="${mps.log.dir}" />
     <taskdef resource="jetbrains/mps/build/ant/antlib.xml">
       <classpath>
         <fileset dir="${mps.home}/lib/ant/lib" includes="ant-mps*.jar" />
       </classpath>
     </taskdef>
+  </target>
+  <target name="compilar-runtime" depends="definir-tareas">
+    <mkdir dir="${basedir}/build/runtime" />
+    <javac srcdir="${basedir}/runtime/src" destdir="${basedir}/build/runtime"
+           encoding="UTF-8" release="21" includeantruntime="false"
+           classpath="${mps.home}/lib/mps-openapi.jar" />
+    <jar destfile="${basedir}/solutions/runtime/lib/toby-runtime.jar"
+         basedir="${basedir}/build/runtime" />
   </target>
   <target name="lenguaje" depends="definir-tareas">
     <generate mpsHome="${mps.home}" fork="true" failOnError="true">
@@ -34,9 +44,11 @@
       <jvmarg value="-Didea.config.path=${basedir}/build/junit/config" />
       <jvmarg value="-Didea.system.path=${basedir}/build/junit/system" />
       <jvmarg value="-Didea.log.path=${basedir}/build/junit" />
+      <jvmarg value="-Djna.boot.library.path=${mps.home}/lib/jna" />
       <project path="${basedir}" />
       <testmodules>
-        <fileset dir="${basedir}/solutions/pruebas" includes="pruebas.msd" />
+        <fileset dir="${basedir}/solutions" includes="pruebas/pruebas.msd,runtime/runtime.msd" />
+        <fileset dir="${basedir}/languages" includes="toby/toby.mpl" />
       </testmodules>
     </launchtests>
   </target>

@@ -9,6 +9,7 @@
     <facet type="java" compile="mps" classes="mps" ext="no">
       <classes generated="true" path="${module}/classes_gen" />
     </facet>
+    <facet type="tests" />
   </facets>
   <dependencies>
     <dependency reexport="false">6476d368-1cb4-409c-8bd1-343519a1d6e4(co.compiladores.toby.runtime)</dependency>
