@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Toby" default="lenguaje" basedir=".">
+  <target name="definir-tareas">
+    <fail unless="mps.home" message="Indica la carpeta de MPS con -Dmps.home=..." />
+    <taskdef resource="jetbrains/mps/build/ant/antlib.xml">
+      <classpath>
+        <fileset dir="${mps.home}/lib/ant/lib" includes="ant-mps*.jar" />
+      </classpath>
+    </taskdef>
+  </target>
+  <target name="lenguaje" depends="definir-tareas">
+    <generate mpsHome="${mps.home}" fork="true" failOnError="true">
+      <chunk>
+        <module file="${basedir}/solutions/runtime/runtime.msd" />
+        <module file="${basedir}/languages/toby/toby.mpl" />
+      </chunk>
+    </generate>
+  </target>
+  <target name="pruebas" depends="definir-tareas">
+    <generate mpsHome="${mps.home}" fork="true" failOnError="true">
+      <plugin id="jetbrains.mps.testing" path="${mps.home}/plugins/mps-testing" />
+      <plugin id="jetbrains.mps.junit5" path="${mps.home}/plugins/mps-junit5" />
+      <chunk>
+        <module file="${basedir}/solutions/runtime/runtime.msd" />
+        <module file="${basedir}/languages/toby/toby.mpl" />
+        <module file="${basedir}/solutions/pruebas/pruebas.msd" />
+      </chunk>
+    </generate>
+  </target>
+  <target name="ejecutar-pruebas" depends="definir-tareas">
+    <mkdir dir="${basedir}/build/junit" />
+    <launchtests mpsHome="${mps.home}" fork="true" haltOnFailure="true" reports="${basedir}/build/junit">
+      <jvmarg value="-ea" />
+      <jvmarg value="-Didea.config.path=${basedir}/build/junit/config" />
+      <jvmarg value="-Didea.system.path=${basedir}/build/junit/system" />
+      <jvmarg value="-Didea.log.path=${basedir}/build/junit" />
+      <project path="${basedir}" />
+      <testmodules>
+        <fileset dir="${basedir}/solutions/pruebas" includes="pruebas.msd" />
+      </testmodules>
+    </launchtests>
+  </target>
+</project>

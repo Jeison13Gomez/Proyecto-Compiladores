@@ -1,0 +1,8 @@
+.mps/workspace.xml
+**/source_gen/
+**/source_gen.caches/
+**/classes_gen/
+**/test_gen/
+**/__pycache__/
+/reportes/
+/build/
